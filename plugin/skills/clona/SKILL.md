@@ -19,7 +19,7 @@ brew install clonahq/tap/clona
 curl -fsSL https://github.com/clonahq/clona-cli/releases/latest/download/install.sh | sh
 ```
 
-The Python SDK is `pip install clona` (Python 3.11+, no dependencies).
+The Python SDK installs with `pip install "git+https://github.com/clonahq/clona-python-sdk"` (Python 3.11+, no dependencies).
 
 Before running commands, verify CLI configuration:
 
