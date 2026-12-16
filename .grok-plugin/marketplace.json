@@ -1,0 +1,17 @@
+{
+  "name": "clona-skills",
+  "description": "The Clona skills for coding agents.",
+  "owner": {
+    "name": "Clona"
+  },
+  "plugins": [
+    {
+      "name": "clona",
+      "description": "Official Clona plugin (MCP server + skill). Create hardware-isolated Linux sandboxes in milliseconds, snapshot and fork them like Git, run multi-service stacks from clona.toml, per-branch worktree environments, CI runner pools, private VPCs, NAT gateways, DNS filtering and runtime security forensics.",
+      "source": {
+        "type": "local",
+        "path": "./plugin"
+      }
+    }
+  ]
+}

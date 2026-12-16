@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "clona": {
+      "command": "clona",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}
