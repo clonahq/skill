@@ -7,6 +7,14 @@ gateways, DNS filtering and runtime security forensics.
 Works with Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, Antigravity and the other agents of the open
 [`skills`](https://www.npmjs.com/package/skills) CLI.
 
+## Install with a Coding Agent
+
+Paste this prompt into Claude Code, Cursor, Codex, Gemini CLI, or Antigravity:
+
+```text
+Set up Clona sandboxes in this project. Read https://clonahq.com/llms-full.txt for the integration reference, install the CLI (`curl -fsSL https://clonahq.com/install.sh | sh`) and agent skill (`npx skills add clonahq/skill --skill clona`), then run `clona init` and `clona doctor` from the project root.
+```
+
 ## Install
 
 With the open `skills` CLI, for one project or for every project:
@@ -32,15 +40,21 @@ The plugin is the `plugin/` directory of this repository, and its skill is `plug
 
 ## Setup
 
+Install the `clona` CLI (or `brew install clonahq/tap/clona`):
+
 ```bash
-export CLONA_ENDPOINT="https://api.clonahq.com"
-export CLONA_TENANT_ID="ten_your_tenant"
-export CLONA_TOKEN="your_api_token"
+curl -fsSL https://clonahq.com/install.sh | sh
+```
+
+Export your project API key and verify connectivity (the CLI and MCP server connect to `https://api.clonahq.com` by default):
+
+```bash
+export CLONA_API_KEY="sk-..."
 clona doctor
 ```
 
-Get a token from the [Clona dashboard](https://clonahq.com/dashboard). The MCP server, `clona mcp`, reads the same
-variables.
+Get an API key from the [Clona dashboard](https://clonahq.com/dashboard). The MCP server, `clona mcp`, reads the same
+variable.
 
 ## Skills
 

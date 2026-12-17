@@ -21,16 +21,14 @@ curl -fsSL https://github.com/clonahq/clona-cli/releases/latest/download/install
 
 The Python SDK installs with `pip install "git+https://github.com/clonahq/clona-python-sdk"` (Python 3.11+, no dependencies).
 
-Before running commands, verify CLI configuration:
+The CLI, the MCP server and the Python SDK need one setting: the user's API key in `CLONA_API_KEY`. They use the Clona
+API by default; there is nothing else to configure. Before running commands, check it:
 
 ```bash
 clona doctor
 ```
 
-Required environment variables (never hardcode secrets or tenant IDs in committed files):
-- `CLONA_ENDPOINT` (API base URL)
-- `CLONA_TENANT_ID` (tenant scope, e.g. `ten_...`)
-- `CLONA_TOKEN` (API bearer token)
+Never hardcode the API key or commit it.
 
 `clona mcp` is the MCP server (stdio). If MCP tools (`clona_sandbox_create`, `clona_sandbox_exec`, `sandbox_screenshot`, etc.) are available in your harness, prefer them for structured JSON responses; otherwise invoke the `clona` CLI directly.
 
@@ -94,7 +92,7 @@ clona stack fork dev --to dev-exp-1
 
 ```bash
 clona vpc create prod --cidr 10.77.0.0/16
-clona nat create eu-egress --mode ssh-tunnel --ssh-target egress@203.0.113.42 --default-action allow
+clona nat create eu-egress --mode proxy --proxy-url http://proxy.example.com:8080 --default-action allow
 clona vpc nat attach prod eu-egress
 clona dns blocklist add team-list --url https://lists.example.org/domains.txt
 clona dns blocklist sync team-list
@@ -127,5 +125,5 @@ See [Python SDK](https://clonahq.com/docs/python-sdk), [Kubernetes](https://clon
 - Always clean up ephemeral sandboxes (`clona destroy <id>`) or stacks (`clona stack down <name>`) when finished unless the user explicitly wants them kept running.
 - Use `--auto-resize --max-size l --scale-down` for builds or tests with unpredictable RAM spikes instead of over-provisioning fixed `xl` boxes.
 - Pass `--local-tz` when running browser tests or timestamp-sensitive suites so the guest clock matches the host timezone.
-- Never print or commit `CLONA_TOKEN`, WireGuard private keys, or Tailscale auth keys.
+- Never print or commit the API key, whichever variable holds it, WireGuard private keys, or Tailscale auth keys.
 - Use `clona vpc nat detach <vpc>` before deleting a NAT gateway (deleting an attached NAT returns `409 Conflict`).
