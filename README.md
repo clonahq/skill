@@ -1,8 +1,8 @@
 # Clona Skills
 
-Agent skill for [Clona](https://clonahq.com): hardware-isolated Linux sandboxes that boot in milliseconds, snapshot and
-fork like Git, and run multi-service stacks, per-branch worktree environments, CI runner pools, private VPCs, NAT
-gateways, DNS filtering and runtime security forensics.
+Agent skill for [Clona](https://clonahq.com): hardware-isolated Linux sandboxes that snapshot and
+fork like Git, and run multi-service stacks, per-branch worktree environments, private VPCs, NAT gateways,
+DNS filtering and runtime security forensics.
 
 Works with Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, Antigravity and the other agents of the open
 [`skills`](https://www.npmjs.com/package/skills) CLI.
@@ -60,7 +60,7 @@ variable.
 
 | Skill | When to use |
 |-------|-------------|
-| **clona** | Create disposable dev, test and agent machines, run untrusted code, snapshot and fork environments, define stacks in `clona.toml`, give each Git worktree its own stack, run warm CI jobs, configure VPC egress and DNS filtering, read forensic bundles |
+| **clona** | Create disposable dev, test and agent machines, run untrusted code, snapshot and fork environments, define stacks in `clona.toml`, give each Git worktree its own stack, configure VPC egress and DNS filtering, read forensic bundles |
 
 ## Documentation
 
